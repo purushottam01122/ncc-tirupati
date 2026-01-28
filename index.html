@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NCC TIRUPATI</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f5f6;
+        padding: 20px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        margin: 0;
+    }
+
+    #datetime {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        background: #fff;
+        margin-bottom: 20px;
+    }
+
+    th, td {
+        border: 1px solid #000;
+        padding: 6px;
+        text-align: center;
+    }
+
+    th {
+        background: #e6e6e6;
+    }
+
+    .section {
+        background: #d9d9d9;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .str {
+        color: red;
+        font-weight: bold;
+        background: #fff0f0;
+    }
+
+    .indl {
+        background: #f7f7f7;
+    }
+
+    .indl[contenteditable="true"] {
+        background: #fffbe6;
+    }
+
+    .bronze {
+        background: #eef7ff;
+        font-weight: bold;
+    }
+
+    .total-row {
+        font-weight: bold;
+        background: #f0f0f0;
+    }
+
+    .summary {
+        width: 50%;
+    }
+
+    .summary td {
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .controls {
+        margin-top: 15px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 15px;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+
+    /* Hide buttons and live clock in PDF */
+    @media print {
+        .controls {
+            display: none;
+        }
+        body {
+            background: #fff;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>NCC TIRUPATI</h2>
+    <div id="datetime"></div>
+</div>
+
+<table id="mainTable">
+<thead>
+<tr>
+    <th>CAT</th>
+    <th>STR</th>
+    <th>INDL. AUTH</th>
+    <th>URC AUTH</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr><td colspan="4" class="section">(SERVICE)</td></tr>
+
+<tr>
+    <td>Officer Lt.Gen & Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">14</td>
+    <td class="urc">0</td>
+</tr>
+<tr>
+    <td>Officer Maj.Gen/Brig.& Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">12</td>
+    <td class="urc">0</td>
+</tr>
+<tr>
+    <td>Officer Upto Col.& Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">10</td>
+    <td class="urc">0</td>
+</tr>
+<tr>
+    <td>JCO & Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">7</td>
+    <td class="urc">0</td>
+</tr>
+<tr>
+    <td>Ors & Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">5</td>
+    <td class="urc">0</td>
+</tr>
+
+<tr class="total-row">
+    <td>TOTAL</td>
+    <td id="serviceStr">0</td>
+    <td></td>
+    <td id="serviceUrc">0</td>
+</tr>
+
+<tr><td colspan="4" class="section">(ESM / WIDOW)</td></tr>
+
+<tr>
+    <td>Officer Lt.Gen & Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">14</td>
+    <td class="urc">0</td>
+</tr>
+<tr>
+    <td>Officer Maj.Gen/Brig.& Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">12</td>
+    <td class="urc">0</td>
+</tr>
+<tr>
+    <td>Officer Upto Col.& Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">10</td>
+    <td class="urc">0</td>
+</tr>
+<tr>
+    <td>JCO & Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">6</td>
+    <td class="urc">0</td>
+</tr>
+<tr>
+    <td>Ors & Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">4</td>
+    <td class="urc">0</td>
+</tr>
+
+<tr>
+    <td>Widows-Officers Lt.Gen & Eq. </td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">7</td>
+    <td class="urc">0</td>
+</tr>
+
+<tr>
+    <td>Widows-Officers Maj. Gen/Brig. & Eq..</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">6</td>
+    <td class="urc">0</td>
+</tr>
+
+<tr>
+    <td>Widows-Officers upto Col. & Eq.</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">5</td>
+    <td class="urc">0</td>
+</tr>
+
+<tr>
+    <td>W/JCO</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">3</td>
+    <td class="urc">0</td>
+</tr>
+
+<tr>
+    <td>W/OR</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">2</td>
+    <td class="urc">0</td>
+</tr>
+
+<tr>
+    <td>MISC. RANK</td>
+    <td class="str" contenteditable="true">0</td>
+    <td class="indl" contenteditable="false">10</td>
+    <td class="urc">0</td>
+</tr>
+
+
+<tr class="total-row">
+    <td>TOTAL</td>
+    <td id="esmStr">0</td>
+    <td></td>
+    <td id="esmUrc">0</td>
+</tr>
+
+</tbody>
+</table>
+
+<table class="summary">
+<tr>
+    <td>TOTAL BOTTLES</td>
+    <td id="totalBottles">0</td>
+</tr>
+<tr>
+    <td>(+) BRONZE CARD BOTTLES</td>
+    <td class="bronze" contenteditable="true">0</td>
+</tr>
+<tr>
+    <td>GRAND TOTAL BOTTLES</td>
+    <td id="grandTotal">0</td>
+</tr>
+<tr>
+    <td>AUTHORISED C/S</td>
+    <td id="cs">0.00</td>
+</tr>
+</table>
+
+<div class="controls">
+    <button onclick="enableIndlEdit()">Enable INDL. AUTH Edit</button>
+    <button onclick="erase()">Erase</button>
+    <button onclick="downloadPDF()">Download PDF</button>
+</div>
+
+<script>
+let indlUnlocked = false;
+
+function calculate() {
+    let serviceStr = 0, serviceUrc = 0;
+    let esmStr = 0, esmUrc = 0;
+
+    document.querySelectorAll("#mainTable tbody tr").forEach(row => {
+        let strCell = row.querySelector(".str");
+        let indlCell = row.querySelector(".indl");
+        let urcCell = row.querySelector(".urc");
+        if (!strCell || !indlCell || !urcCell) return;
+
+        let str = parseInt(strCell.innerText) || 0;
+        let indl = parseInt(indlCell.innerText) || 0;
+        let urc = str * indl;
+        urcCell.innerText = urc;
+
+        if (row.rowIndex < 8) {
+            serviceStr += str;
+            serviceUrc += urc;
+        } else {
+            esmStr += str;
+            esmUrc += urc;
+        }
+    });
+
+    document.getElementById("serviceStr").innerText = serviceStr;
+    document.getElementById("serviceUrc").innerText = serviceUrc;
+    document.getElementById("esmStr").innerText = esmStr;
+    document.getElementById("esmUrc").innerText = esmUrc;
+
+    let totalBottles = serviceUrc + esmUrc;
+    document.getElementById("totalBottles").innerText = totalBottles;
+
+    let bronze = parseInt(document.querySelector(".bronze").innerText) || 0;
+    let grand = totalBottles + bronze;
+    document.getElementById("grandTotal").innerText = grand;
+    document.getElementById("cs").innerText = (grand / 12).toFixed(2);
+}
+
+document.addEventListener("input", calculate);
+
+function enableIndlEdit() {
+    if (indlUnlocked) return alert("INDL. AUTH editing already enabled.");
+    if (confirm("WARNING:\nYou are going to update INDL. AUTH values.\nContinue?")) {
+        document.querySelectorAll(".indl").forEach(c => c.contentEditable = "true");
+        indlUnlocked = true;
+    }
+}
+
+function erase() {
+    document.querySelectorAll(".str").forEach(c => c.innerText = 0);
+    document.querySelector(".bronze").innerText = 0;
+    calculate();
+}
+
+function downloadPDF() {
+    window.print();
+}
+
+/* Live Date & Time */
+function updateDateTime() {
+    let now = new Date();
+    let date = now.toLocaleDateString('en-GB');
+    let time = now.toLocaleTimeString();
+    document.getElementById("datetime").innerText =
+        `Date: ${date} | Time: ${time}`;
+}
+setInterval(updateDateTime, 1000);
+updateDateTime();
+</script>
+
+</body>
+</html>
